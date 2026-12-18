@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite this repository."
+title: "Words or sliders? What a verbal setting loses in a two-reference image blend"
+type: software
+authors:
+  - family-names: Hamzaoui
+    given-names: Ryad
+repository-code: "https://github.com/1rh7/words-or-sliders"
+url: "https://1rh7.github.io/words-or-sliders/"
+license: MIT
+date-released: "2026-12-18"

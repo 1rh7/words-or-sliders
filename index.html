@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Words or sliders? What a verbal setting loses in a two-reference image blend</title>
+  <meta name="description" content="A small measured study: when a continuous image setting is said with a few words instead of set with a slider, how far does the result drift, and for which settings does it matter?" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main>
+    <header>
+      <p class="kicker">A small measured study · human-AI interaction</p>
+      <h1>Words or sliders?</h1>
+      <p class="lead">Text prompts describe continuous things with a handful of words: <em>a little</em> texture, <em>mostly</em> the second image's colours. A slider can say 37%. This page measures how far an image drifts when a setting is said with <em>k</em> words instead of set exactly, and for which settings that drift is large enough to matter.</p>
+    </header>
+
+    <section>
+      <h2>1. Try it</h2>
+      <p>The test bed is a simple, fully transparent blend: the <b>shape</b> of image A (lightness, contours) is rendered with the <b>material</b> of image B (colours, fine texture). Four settings control it. Set them with the sliders, then choose how many words the same settings may use.</p>
+
+      <div class="bench">
+        <div class="refs">
+          <figure data-slot="a">
+            <canvas class="thumb" width="240" height="160"></canvas>
+            <figcaption>A · shape <button type="button" data-next="a">next</button> <label class="file">own image<input type="file" accept="image/*" hidden /></label></figcaption>
+          </figure>
+          <figure data-slot="b">
+            <canvas class="thumb" width="240" height="160"></canvas>
+            <figcaption>B · material <button type="button" data-next="b">next</button> <label class="file">own image<input type="file" accept="image/*" hidden /></label></figcaption>
+          </figure>
+        </div>
+
+        <div class="settings">
+          <label>Contours from A <output data-for="edges"></output><input type="range" id="edges" min="0" max="100" value="62" /></label>
+          <label>Colours: A → B <output data-for="palette"></output><input type="range" id="palette" min="0" max="100" value="71" /></label>
+          <label>Texture from B <output data-for="texture"></output><input type="range" id="texture" min="0" max="100" value="38" /></label>
+          <label>Contrast of A <output data-for="contrast"></output><input type="range" id="contrast" min="0" max="100" value="55" /></label>
+          <div class="vocab" role="radiogroup" aria-label="Words per setting">
+            <span>Words per setting</span>
+            <button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="5" class="on">5</button><button type="button" data-k="7">7</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="triptych">
+        <figure><canvas id="exact" width="480" height="320"></canvas><figcaption>Set with sliders</figcaption></figure>
+        <figure><canvas id="worded" width="480" height="320"></canvas><figcaption>Said with <span id="kLabel"></span> words: <span id="sentence"></span></figcaption></figure>
+        <figure><canvas id="diff" width="480" height="320"></canvas><figcaption>Difference: mean ΔE = <b id="de"></b> <span id="deNote"></span></figcaption></figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. What the measurements say</h2>
+      <p id="setupLine"></p>
+      <div class="figs">
+        <figure><div id="figWords"></div><figcaption><b>Figure 1.</b> Mean colour difference between the exact image and the image rebuilt from words, when one setting is worded and the other three stay exact (log scale). The dashed line is ΔE = 2.3, often quoted as just noticeable for flat colour patches.</figcaption></figure>
+        <figure><div id="figSens"></div><figcaption><b>Figure 2.</b> How much the image changes when one setting travels its whole range (others at 50%). Bars: mean over the image pairs; whiskers: smallest and largest pair.</figcaption></figure>
+      </div>
+      <div id="findings"></div>
+    </section>
+
+    <section class="prose">
+      <h2>3. Limits</h2>
+      <ul>
+        <li><b>No participants.</b> The "words" condition is simulated by snapping each setting to the nearest of <em>k</em> evenly spaced levels. Real people do not map words to numbers that consistently, so these errors are a lower bound.</li>
+        <li><b>The metric is a proxy.</b> Mean ΔE*ab over all pixels under-weights thin structures: contours cover few pixels but catch the eye. The low numbers for "contours" may understate what a viewer would notice.</li>
+        <li><b>The blend is not a generative model.</b> It is a transparent stand-in whose settings have known, smooth effects. Diffusion or vision-language models respond to wording far less predictably.</li>
+        <li><b>Synthetic images.</b> The test set is procedurally generated, which makes it reproducible and free of copyright, but narrower than real photographs.</li>
+      </ul>
+      <p>Method, numbers and the script that regenerates them are in the <a href="https://github.com/1rh7/words-or-sliders#readme">README</a>.</p>
+    </section>
+  </main>
+  <script src="core.js"></script>
+  <script src="results/results.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
