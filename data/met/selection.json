@@ -1,0 +1,92 @@
+{
+ "dataset": "metmuseum/openaccess",
+ "licence": "CC0-1.0",
+ "rows_total": 259874,
+ "seed": 2026,
+ "skipped": [
+  {
+   "row": 31226,
+   "reason": "HTTP Error 422: Unprocessable Content"
+  },
+  {
+   "row": 131731,
+   "reason": "HTTP Error 422: Unprocessable Content"
+  },
+  {
+   "row": 134171,
+   "reason": "HTTP Error 422: Unprocessable Content"
+  },
+  {
+   "row": 169659,
+   "reason": "HTTP Error 422: Unprocessable Content"
+  },
+  {
+   "row": 157556,
+   "reason": "HTTP Error 422: Unprocessable Content"
+  },
+  {
+   "row": 162918,
+   "reason": "HTTP Error 422: Unprocessable Content"
+  },
+  {
+   "row": 145898,
+   "reason": "HTTP Error 422: Unprocessable Content"
+  },
+  {
+   "row": 150095,
+   "reason": "HTTP Error 422: Unprocessable Content"
+  },
+  {
+   "row": 143605,
+   "reason": "HTTP Error 422: Unprocessable Content"
+  },
+  {
+   "row": 220830,
+   "reason": "HTTP Error 422: Unprocessable Content"
+  },
+  {
+   "row": 191506,
+   "reason": "HTTP Error 422: Unprocessable Content"
+  },
+  {
+   "row": 128687,
+   "reason": "HTTP Error 422: Unprocessable Content"
+  },
+  {
+   "row": 153752,
+   "reason": "HTTP Error 422: Unprocessable Content"
+  },
+  {
+   "row": 161009,
+   "reason": "HTTP Error 422: Unprocessable Content"
+  },
+  {
+   "row": 21161,
+   "reason": "HTTP Error 422: Unprocessable Content"
+  },
+  {
+   "row": 25703,
+   "reason": "HTTP Error 422: Unprocessable Content"
+  },
+  {
+   "row": 179615,
+   "reason": "HTTP Error 422: Unprocessable Content"
+  },
+  {
+   "row": 128525,
+   "reason": "HTTP Error 422: Unprocessable Content"
+  },
+  {
+   "row": 91136,
+   "reason": "HTTP Error 422: Unprocessable Content"
+  },
+  {
+   "row": 256878,
+   "reason": "HTTP Error 422: Unprocessable Content"
+  },
+  {
+   "row": 211061,
+   "reason": "HTTP Error 422: Unprocessable Content"
+  }
+ ]
+}
